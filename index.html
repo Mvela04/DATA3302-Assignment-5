@@ -1,0 +1,115 @@
+<!doctype html>
+<html lang="en">
+<head>
+  <meta charset="utf-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1">
+  <meta name="description" content="An interactive story about estimated traffic deaths worldwide and by continent, 1980–2023.">
+  <title>How Have Traffic Deaths Changed?</title>
+  <link rel="stylesheet" href="./styles.css">
+</head>
+<body>
+  <main id="top">
+    <section class="hero article-width">
+      <p class="eyebrow">TRAFFIC DEATHS · 1980–2023</p>
+      <h1>How have traffic deaths changed worldwide from 1980-2023?</h1>
+      <p class="dek">Explore estimated traffic deaths around the globe</p>
+      <p class="byline">By Marvin Velazquez · DATA3302 | 12/18/26</p>
+    </section>
+
+    <section id="explore" class="explore-section">
+      <div class="article-width">
+        <p class="section-number">EXPLORE THE WORLD</p>
+        <h2>Start with the world</h2>
+        <p class="section-intro">Move through the years to see how estimated traffic deaths vary by country. Choose a continent with the dropdown to focus the map, or click a country to show its trend and analysis. Compare mode lets you select two countries; Deselect mode lets you remove countries from the color scale.</p>
+
+        <div class="visual-card map-card">
+          <div class="map-controls">
+            <div class="control-group">
+              <label for="region-select">Continent</label>
+              <select id="region-select">
+                <option value="World">Whole world</option>
+                <option value="Africa">Africa</option>
+                <option value="Asia">Asia</option>
+                <option value="Europe">Europe</option>
+                <option value="North America">North America</option>
+                <option value="South America">South America</option>
+                <option value="Oceania">Oceania</option>
+              </select>
+            </div>
+            <div class="control-group year-control">
+              <label for="year-slider">Year <output id="year-output" for="year-slider">1980</output></label>
+              <input id="year-slider" type="range" min="1980" max="2023" step="1" value="1980">
+            </div>
+            <div class="mode-controls" aria-label="Map interaction modes">
+              <button id="compare-button" type="button" aria-pressed="false">Compare mode</button>
+              <button id="deselect-button" type="button" aria-pressed="false">Deselect mode</button>
+              <button id="reset-button" type="button">Reset</button>
+            </div>
+          </div>
+
+          <p class="interaction-hint">Click a country to show its trend and analysis; click it again to return to the selected continent’s total. Compare mode: click two countries. Deselect mode: click countries to gray them out or bring them back.</p>
+          <div class="map-heading">
+            <h3 id="map-title">Traffic deaths by country</h3>
+            <span id="selected-total" class="summary-chip">Loading data…</span>
+          </div>
+          <svg id="world-map" class="world-map" role="img" aria-label="Interactive map of estimated traffic deaths"></svg>
+          <div class="legend-note"><span class="missing-swatch"></span> No matching country data <span class="deselected-swatch"></span> Deselected</div>
+          <div id="compare-panel" class="compare-panel" hidden></div>
+          <div id="comparison-chart-wrap" class="comparison-chart-wrap" hidden>
+            <svg id="comparison-chart" role="img" aria-label="Comparison of selected countries"></svg>
+          </div>
+        </div>
+      </div>
+    </section>
+
+    <section id="trend" class="article-width story-section">
+      <p class="section-number">WORLDWIDE/CONTINENT TREND</p>
+      <h2 id="trend-heading">Worldwide trend</h2>
+      <div class="analysis-box primary-analysis-box">
+        <h3 id="primary-analysis-heading">Worldwide analysis notes</h3>
+        <p id="primary-region-analysis">(insert text)</p>
+      </div>
+      <figure class="visual-card">
+        <div class="chart-heading">
+          <div>
+            <h3 id="trend-chart-title">Estimated traffic deaths: World</h3>
+            <p>Annual sum of country estimates</p>
+          </div>
+          <span id="trend-summary" class="summary-chip">Loading data…</span>
+        </div>
+        <div id="continent-compare-controls" class="continent-compare-controls" hidden>
+          <label for="continent-compare-select">Compare this continent with</label>
+          <select id="continent-compare-select" aria-label="Choose a continent to compare"></select>
+          <button id="continent-compare-button" type="button" aria-pressed="false">Compare continents</button>
+        </div>
+        <svg id="trend-line-chart" class="line-chart" role="img" aria-label="Line chart of estimated traffic deaths"></svg>
+        <figcaption>The line changes when you choose a continent. The whole-world view sums the country estimates for each year.</figcaption>
+      </figure>
+      <div id="comparison-analysis-box" class="analysis-box trend-analysis-box" hidden>
+        <h3 id="analysis-heading">Comparison analysis notes</h3>
+        <p id="region-analysis">(insert comparison text)</p>
+      </div>
+    </section>
+
+    <section id="conclusion" class="article-width story-section conclusion-section">
+      <p class="section-number">03 / CONCLUSION</p>
+      <h2>Conclusion</h2>
+      <div class="analysis-box">
+        <p>From 1980 to 2023, the worldwide estimated traffic-death total rose from about 1.03 million to about 1.34 million. However, this overall increase hides different continental patterns: Africa’s total rose sharply, Europe’s fell, and Asia peaked around 2007 before declining. These estimates are totals, not rates adjusted for population or travel, so they cannot show by themselves whether individual risk changed or explain why the trends occurred. There could be potentially many different factors of what some conintents became more dangeous over time. There could be economic factors, a lack of drivers ed, and a raod safety issue. There are my  potential causes, so it's important to know of these trends in order to be in a more educated posisiton to hopefully be able to help decrease these values. </p>
+      </div>
+      <p class="method-note"><strong>Reading the data:</strong> These are estimated totals; population and traffic volume also affect the number of deaths.</p>
+    </section>
+  </main>
+
+  <footer class="site-footer">
+    <div class="article-width">
+      <p>Traffic-death estimates, 1980–2023 · Source: https://www.gapminder.org/data/</p>
+    </div>
+  </footer>
+
+  <div id="tooltip" class="tooltip" aria-hidden="true"></div>
+
+  <script src="https://cdn.jsdelivr.net/npm/d3@7/dist/d3.min.js"></script>
+  <script src="./app.js"></script>
+</body>
+</html>
